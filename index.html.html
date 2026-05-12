@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SharpCut Κομμωτήριο</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: #000; color: #fff; }
+
+    header {
+      height: 90vh;
+      background: url('data:image/jpeg;base64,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') center/cover no-repeat;
+      position: relative;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    nav .logo {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .hero {
+      position: relative;
+      z-index: 2;
+      height: calc(90vh - 80px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .hero h1 { font-size: 50px; margin-bottom: 10px; }
+    .hero p { max-width: 600px; color: #ddd; }
+
+    .hero button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      border: none;
+      background: #fff;
+      color: #000;
+      font-weight: bold;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+
+    section {
+      padding: 60px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.08);
+      padding: 20px;
+      border-radius: 12px;
+    }
+
+    .form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 400px;
+      margin: auto;
+    }
+
+    input, button {
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+    }
+
+    input {
+      background: #222;
+      color: #fff;
+    }
+
+    button.submit {
+      background: #fff;
+      color: #000;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">✂ SharpCut</div>
+    <ul>
+      <li><a href="#">Αρχική</a></li>
+      <li><a href="#services">Υπηρεσίες</a></li>
+      <li><a href="#about">Σχετικά</a></li>
+      <li><a href="#contact">Επικοινωνία</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero">
+    <h1>SharpCut Κομμωτήριο</h1>
+    <p>Σύγχρονα κουρέματα, επαγγελματικό styling και περιποίηση υψηλού επιπέδου.</p>
+    <button onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">
+      Κλείσε Ραντεβού
+    </button>
+  </div>
+</header>
+
+<section id="services">
+  <h2 style="text-align:center; margin-bottom:30px;">Υπηρεσίες</h2>
+  <div class="services">
+    <div class="card"><h3>Haircut</h3><p>Men Cut 10€</p> <p>Women Cut 10€</p></div>
+    <div class="card"><h3>Extras</h3><p>Beard +2€</p><p>Brows +1.5€</p></div>
+    <div class="card"><h3>Special Treatments</h3><p>Pink Mask +0.50€</p></div>
+  </div>
+</section>
+
+<section id="about" style="background:#111;">
+  <h2 style="text-align:center; margin-bottom:20px;">Σχετικά</h2>
+  <p style="text-align:center; max-width:700px; margin:auto; color:#ccc;">
+    Στο SharpCut δημιουργούμε look που ταιριάζει απόλυτα στην προσωπικότητά σας. Είτε θέλετε ένα απλό κούρεμα είτε μια εντυπωσιακή αλλαγή, είμαστε εδώ για εσάς.
+  </p>
+</section>
+
+<section id="booking">
+  <h2 style="text-align:center; margin-bottom:20px;">Book a Haircut</h2>
+
+  <form class="form" id="bookingForm">
+    <input type="text" id="name" placeholder="Ονοματεπώνυμο" required />
+    <input type="date" id="date" required />
+    <input type="time" id="time" required />
+    <button class="submit" type="submit">Submit</button>
+  </form>
+</section>
+
+<section id="contact">
+  <h2 style="text-align:center; margin-bottom:20px;">Επικοινωνία</h2>
+  <p style="text-align:center;">📞 Insta: sharpcut.skg</p>
+  <p style="text-align:center;">📍 Thessaloniki-Pylaia,Greece</p>
+</section>
+
+<footer>
+  © 2026 SharpCut Κομμωτήριο
+</footer>
+
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+<script>
+  emailjs.init("dXwFW8DPJ5FKc16P0");
+
+  document.getElementById("bookingForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    emailjs.send("service_r55uet9", "template_4aintqu", {
+      name: document.getElementById("name").value,
+      date: document.getElementById("date").value,
+      time: document.getElementById("time").value,
+      to_email: "angelidispan10@gmail.com"
+    }).then(() => {
+      alert("Το ραντεβού στάλθηκε επιτυχώς!");
+    }).catch((error) => {
+      alert("Message Not Sent");
+      console.log(error);
+    });
+  });
+</script>
+
+</body>
+</html>
